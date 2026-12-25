@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="KY-DEV APK Share — unggah APK dan bagikan tautan unduh dengan mudah."
+    />
+    <meta name="theme-color" content="#f4f5f1" />
+    <title>KY-DEV APK Share — Bagikan APK dengan mudah</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="KY-DEV APK Share, beranda" data-i18n-aria="homeLabel">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-name">KY-DEV<span class="brand-divider">/</span><span class="brand-product">APK SHARE</span></span>
+      </a>
+      <div class="header-actions">
+        <label class="language-picker">
+          <span class="visually-hidden" data-i18n="languageLabel">Pilih bahasa</span>
+          <select id="language-select" aria-label="Pilih bahasa" data-i18n-aria="languageLabel">
+            <option value="id">Bahasa Indonesia</option>
+            <option value="en">English</option>
+            <option value="ms">Bahasa Melayu</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="zh">简体中文</option>
+            <option value="ar">العربية</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="fr">Français</option>
+          </select>
+        </label>
+        <a class="header-link" href="#cara-kerja" data-i18n="howLink">Cara kerja <span aria-hidden="true">↘</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="home-view" id="home-view">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="heroEyebrow">BERBAGI APLIKASI ANDROID</span></p>
+            <h1><span class="headline-line" data-i18n="headlineFirst">APK kamu.</span><br /><span class="headline-line" data-i18n="headlineSecond">Satu link.</span><br /><span class="headline-accent" data-i18n="headlineThird">Langsung dibagi.</span></h1>
+            <p class="hero-description" data-i18n="heroDescription">
+              Unggah file APK, dapatkan tautan unduh, lalu bagikan ke siapa saja.
+              Simpel, cepat, tanpa ribet cuy .
+            </p>
+            <div class="hero-note"><span class="status-dot"></span> <span data-i18n="heroStatus">Tautan unduh siap dibagikan</span></div>
+          </div>
+
+          <div class="upload-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow" data-i18n="transferLabel">KY-DEV / TRANSFER</p>
+                <h2 data-i18n="uploadTitle">Bagikan aplikasi</h2>
+              </div>
+              <span class="upload-badge"><span></span> <span data-i18n="apkOnly">HANYA APK</span></span>
+            </div>
+
+            <section class="owner-gate" id="owner-gate" aria-labelledby="owner-gate-title">
+              <span class="owner-lock" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="5" y="10" width="14" height="11" rx="2" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+                </svg>
+              </span>
+              <p class="owner-gate-label" data-i18n="ownerOnly">AKSES PEMILIK</p>
+              <h3 id="owner-gate-title" data-i18n="ownerGateTitle">Unggah khusus pemilik</h3>
+              <p class="owner-gate-description" data-i18n="ownerGateDescription">Masuk dengan kunci rahasia pemilik untuk mengunggah APK.</p>
+              <form id="owner-login-form">
+                <label for="owner-key" data-i18n="ownerKey">Kunci pemilik</label>
+                <div class="owner-login-row">
+                  <input
+                    id="owner-key"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Masukkan kunci rahasia"
+                    data-i18n-placeholder="ownerKeyPlaceholder"
+                    required
+                  />
+                  <button class="owner-login-button" id="owner-login-button" type="submit" data-i18n="ownerLogin" disabled>Masuk</button>
+                </div>
+              </form>
+              <p class="owner-status" id="owner-status" role="status" aria-live="polite"></p>
+            </section>
+
+            <div class="owner-panel" id="owner-panel" hidden>
+              <div class="owner-panel-heading">
+                <span><span class="owner-active-dot"></span><span data-i18n="ownerSessionActive">Sesi pemilik aktif</span></span>
+                <button class="owner-logout" id="owner-logout" type="button" data-i18n="ownerLogout">Keluar</button>
+              </div>
+
+            <label class="drop-zone" id="drop-zone" for="apk-file">
+              <input
+                id="apk-file"
+                class="file-input"
+                type="file"
+                accept=".apk,application/vnd.android.package-archive"
+                aria-describedby="file-hint"
+              />
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M24 32V8m0 0-9 9m9-9 9 9M9 29v10h30V29" />
+                </svg>
+              </span>
+              <span class="drop-title" data-i18n="dropTitle">Tarik file APK ke sini</span>
+              <span class="drop-subtitle"><span data-i18n="or">atau</span> <span class="browse-link" data-i18n="browse">pilih dari perangkat</span></span>
+              <span class="file-hint" id="file-hint">Format .APK · Maksimum 4 MB</span>
+            </label>
+
+            <div class="selected-file" id="selected-file" hidden>
+              <span class="file-chip" aria-hidden="true">APK</span>
+              <span class="selected-file-copy">
+                <strong id="selected-file-name"></strong>
+                <span id="selected-file-size"></span>
+              </span>
+              <button class="remove-file" id="remove-file" type="button" aria-label="Hapus file pilihan" data-i18n-aria="removeFile">×</button>
+            </div>
+
+            <div class="upload-progress" id="upload-progress" hidden>
+              <div class="progress-copy"><span id="progress-label" data-i18n="progressUpload">Mengunggah APK…</span><span id="progress-percent">0%</span></div>
+              <progress id="progress-bar" max="100" value="0">0%</progress>
+              <button class="cancel-upload" id="cancel-upload" type="button" data-i18n="cancelUpload">Batalkan upload</button>
+            </div>
+
+            <button class="upload-button" id="upload-button" type="button" disabled>
+              <span data-i18n="uploadButton">Unggah & buat link</span><span aria-hidden="true">↗</span>
+            </button>
+            <p class="status-message" id="upload-status" role="status" aria-live="polite"></p>
+
+            <section class="share-result" id="share-result" aria-labelledby="share-result-title" hidden>
+              <div class="result-heading">
+                <span class="success-mark" aria-hidden="true">✓</span>
+                <div><h3 id="share-result-title" data-i18n="resultTitle">Link siap dibagikan</h3><p data-i18n="resultDescription">APK sudah tersimpan di penyimpanan cloud.</p></div>
+              </div>
+              <div class="share-link-row">
+                <input id="share-link" type="url" readonly aria-label="Link untuk dibagikan" data-i18n-aria="shareLinkLabel" />
+                <button class="copy-button" id="copy-link" type="button" data-i18n="copyLink">Salin link</button>
+              </div>
+              <a class="open-link" id="open-share-link" href="#"><span data-i18n="openDownload">Buka halaman download</span> <span aria-hidden="true">↗</span></a>
+            </section>
+
+            <p class="security-note">
+              <span aria-hidden="true">ⓘ</span>
+              <span data-i18n="securityNote">Unduh dan instal APK hanya dari sumber yang kamu percaya.</span>
+            </p>
+            </div>
+          </div>
+
+          <div class="hero-index" aria-hidden="true"><span>01</span> / <span data-i18n="heroIndex">BAGIKAN APLIKASIMU</span></div>
+        </section>
+
+        <section class="how-section" id="cara-kerja">
+          <div class="how-intro">
+            <p class="eyebrow" data-i18n="howEyebrow">SESEDERHANA ITU</p>
+            <h2><span data-i18n="howTitleFirst">Dari file ke</span><br /><span data-i18n="howTitleSecond">tautan.</span></h2>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span class="step-number">01</span>
+              <div><h3 data-i18n="stepOneTitle">Pilih APK</h3><p data-i18n="stepOneDescription">Tarik file ke area upload atau pilih langsung dari perangkat.</p></div>
+            </article>
+            <article class="step">
+              <span class="step-number">02</span>
+              <div><h3 data-i18n="stepTwoTitle">Unggah file</h3><p data-i18n="stepTwoDescription">Masukkan kunci upload dan tunggu sampai file tersimpan.</p></div>
+            </article>
+            <article class="step">
+              <span class="step-number">03</span>
+              <div><h3 data-i18n="stepThreeTitle">Bagikan link</h3><p data-i18n="stepThreeDescription">Salin halaman download dan kirim ke teman atau tim kamu.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="privacy-strip">
+          <span class="privacy-icon" aria-hidden="true">↗</span>
+          <p><strong data-i18n="privacyTitle">File kamu, link kamu.</strong> <span data-i18n="privacyDescription">File hanya bisa diunduh lewat link unik yang dibuat setelah upload.</span></p>
+          <span class="privacy-tag">KY-DEV APK SHARE</span>
+        </section>
+      </section>
+
+      <section class="download-view" id="download-view" hidden>
+        <div class="download-card">
+          <a class="back-link" href="./index.html" id="back-home"><span aria-hidden="true">←</span> KY-DEV APK SHARE</a>
+          <div class="download-icon" aria-hidden="true">APK</div>
+          <p class="eyebrow" data-i18n="downloadEyebrow">FILE SIAP DIUNDUH</p>
+          <h1 id="download-name" data-i18n="loadingFile">Memuat file…</h1>
+          <p class="download-description" id="download-description" data-i18n="loadingDescription">Sedang mengambil informasi file.</p>
+          <a class="download-button" id="download-button" href="#" hidden>
+            <span data-i18n="downloadButton">Unduh APK</span><span aria-hidden="true">↓</span>
+          </a>
+          <p class="download-warning" data-i18n="downloadWarning">
+            Instal aplikasi hanya jika kamu mempercayai sumber dan pembuatnya. Android mungkin meminta izin untuk memasang aplikasi dari sumber ini.
+          </p>
+          <p class="status-message download-status" id="download-status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="download-footer">DIBAGIKAN DENGAN <strong>KY-DEV APK SHARE</strong></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="./index.html" aria-label="KY-DEV, kembali ke beranda" data-i18n-aria="homeLabel">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-name">KY-DEV<span class="brand-divider">/</span><span class="brand-product">APK SHARE</span></span>
+      </a>
+      <span>© <span id="current-year">2026</span> KY-DEV</span>
+      <a href="#cara-kerja"><span data-i18n="howLink">Cara kerja</span> <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>

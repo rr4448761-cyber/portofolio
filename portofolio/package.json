@@ -1,0 +1,15 @@
+{
+  "name": "ky-dev-apk-share",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Layanan berbagi file APK dengan link unduh",
+  "scripts": {
+    "dev": "npx netlify-cli dev"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
